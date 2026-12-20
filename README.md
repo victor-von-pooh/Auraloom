@@ -53,3 +53,28 @@ Encoder，潜在表現，Decoder などの構成や学習方法については�
 既存のモデルや技術を活用しながら，段階的にシステムを構築する.
 既存技術で十分に実現できない部分については，独自のモデルや学習方法を検討する.
 また，開発過程で行った実験や設計上の判断，そこから得られた知見を記録し，継続的な改善と今後の発展に活用する.
+## リポジトリの構成
+
+```
+Auraloom/
+├── src/sonalith/   Sonalith 本体のコード(Python パッケージ)
+├── scripts/        録音や評価などを実行するスクリプト
+├── notebooks/      Google Colaboratory などで使うノートブック
+├── configs/        複数の実験で共有する設定
+├── experiments/    実験の記録. 1 実験につき 1 ディレクトリ
+├── docs/
+│   ├── plan.md     開発計画
+│   └── decisions/  設計上の判断の記録
+├── data/           音声データ(Git の管理対象外)
+├── outputs/        モデルの重みなど実験の生成物(Git の管理対象外)
+└── tests/          テスト
+```
+
+## セットアップ
+
+[uv](https://docs.astral.sh/uv/) を使う.
+
+```sh
+uv sync
+uv run pytest
+```

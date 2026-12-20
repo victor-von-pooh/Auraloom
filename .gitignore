@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# 音声データ・学習済みモデル・実験の生成物は Git に入れない
+data/*
+!data/README.md
+outputs/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.pt
+*.ckpt
+*.safetensors
+
+# 環境
+.env
+.DS_Store
