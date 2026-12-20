@@ -45,3 +45,6 @@ ignore = ["E501", "UP007", "UP045", "UP008"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# 公開されている重みを取得するテストは, pytest -m network で動かす
+addopts = "-m 'not network'"
+markers = ["network: 公開されている重みを取得するテスト"]
