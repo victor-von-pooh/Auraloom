@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 変えたファイルを見て, 下の test を流すかを決める (決まりは .github/changes.sh).
+  # 実験の記録や文書だけを変えた PR では test を飛ばす. 飛ばしたジョブは skipped として結果に残る.
+  # PR は base と PR の head をマージしたコミットで動くので, 1 つ前のコミット (base) との差を見る.
+  # main への push では全てを流す
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      test: ${{ steps.changes.outputs.test }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            git diff --name-only --no-renames HEAD^1 HEAD | bash .github/changes.sh | tee -a "$GITHUB_OUTPUT"
+          else
+            bash .github/changes.sh --all | tee -a "$GITHUB_OUTPUT"
+          fi
+
+  # 音声, モデルの重み, data/ の中身がコミットされていないことの確認.
+  # 自分の声は個人情報なので, .gitignore をすり抜けた場合にここで止める.
+  # 文書だけの PR でも必ず流す
+  no-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash .github/no_data.sh
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.test == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Python のバージョンは .python-version, 依存は uv.lock のとおりに入れる.
+      # pyproject.toml と uv.lock が食い違っていたら --locked で失敗する
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      # 1 行 79 文字以内 (日本語も 1 文字と数える)
+      - run: uv run python .github/line_length.py
+      - run: uv run pytest -q
