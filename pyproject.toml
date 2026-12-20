@@ -5,10 +5,24 @@ description = "Auraloom で開発する音声理解モデル・技術基盤"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "torch>=2.16.0",
+    "torchaudio>=2.11.1",
+    "transformers>=5.27.1",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]
+
+# Linux (CI) では CUDA の無い軽い PyTorch を入れる. Mac は PyPI のものを使う
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchaudio = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [build-system]
 requires = ["hatchling"]
