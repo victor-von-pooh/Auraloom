@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 音声, モデルの重み, data/ の中身が Git に入っていないことを確かめるスクリプト
+# 音声，モデルの重み，data/ の中身が Git に入っていないことを確かめるスクリプト
 #
 # 入っていたらそのパスを出して失敗する. 手元では次のように確かめられる
 #   bash .github/no_data.sh
@@ -14,4 +14,4 @@ if [ -n "$found" ]; then
   echo "$found"
   exit 1
 fi
-echo "音声, モデルの重み, data/ の中身は Git に入っていません"
+echo "音声，モデルの重み，data/ の中身は Git に入っていません"
