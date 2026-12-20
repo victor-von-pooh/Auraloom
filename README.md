@@ -58,6 +58,7 @@ Encoder, 潜在表現, Decoder などの構成や学習方法については, �
 ```
 Auraloom/
 ├── src/sonalith/   Sonalith 本体のコード(Python パッケージ)
+│   └── whisper/    Whisper を部品ごとのクラスに分けて書いたコード
 ├── scripts/        録音や評価などを実行するスクリプト
 ├── notebooks/      Google Colaboratory などで使うノートブック
 ├── configs/        複数の実験で共有する設定
@@ -81,5 +82,49 @@ Auraloom/
 uv sync
 uv run pytest
 ```
+
+## Whisper を部品ごとに動かす
+
+Whisper を, 部品ごとの PyTorch のクラスに分けて書いてある (`src/sonalith/whisper/`).
+
+| ファイル | 中身 |
+| --- | --- |
+| `ops.py` | 重みを持たない演算 (マスク, 対数メル, 位置の番号, ヘッドの分割と結合) |
+| `units.py` | 部品 (`Attention`, `FeedForward`, `EncoderLayer`, `DecoderLayer`, `Frontend`, `Encoder`, `Decoder`, `Whisper`) |
+| `pretrained.py` | 公開されている重みの読み込み (`tiny` と `large-v3-turbo`) |
+| `decode.py` | トークンを 1 つずつ選んで書き起こす手順 |
+
+```python
+import torch
+
+from sonalith.whisper import decode, pretrained, units
+
+model = pretrained.build_whisper("tiny")       # 重みを読んだモデル全体
+waveform = torch.zeros(1, units.N_SAMPLES)     # 16 kHz で 30 秒の波形
+tokens = torch.tensor([[50258]])               # ここまでのトークン
+
+with torch.no_grad():
+    # 全体を計算
+    logits = model(waveform, tokens)
+
+    # 前処理, Encoder, Decoder を 1 つずつ計算
+    mel = model.frontend(waveform)
+    memory = model.encoder(mel)
+    logits = model.decoder(tokens, memory)
+
+    # Encoder の全ての層の出力と, 最初の層の注意の重み
+    hidden_states = model.encoder.forward_layers(mel)
+    layer = model.encoder.layers[0]
+    normed = layer.norm1(hidden_states[0])
+    output, weights = layer.attn(normed, normed)
+
+# 部品を単独で作って計算 (重みは乱数の初期値)
+attention = units.Attention(d_model=384, heads=6)
+output, weights = attention(torch.randn(1, 5, 384), torch.randn(1, 9, 384))
+```
+
+書き起こしは `decode.transcribe` で行う. スコアが最大のトークンを 1 つずつ選ぶだけの単純な手順で, 30 秒を超える音声は扱わない.
+
+公開されている重みを取得するテストは, 既定では動かさない. `uv run pytest -m network` で動かす.
 
 学習には [ML-Studio](https://github.com/victor-von-pooh/ML-Studio) を使う. 導入は ML-Studio の README に従う.
