@@ -25,7 +25,7 @@ src = ["src", "tests"]
 select = ["E", "F", "I", "UP", "B"]
 # CODING_STYLE.md と食い違う項目は使わない.
 # E501: 日本語を 1 文字で幅 2 と数える (文字数は .github/line_length.py で数える)
-# UP007，UP045: Optional と Union を X | Y に書き換える
+# UP007, UP045: Optional と Union を X | Y に書き換える
 # UP008: super(クラス名, self) を引数の無い super() に書き換える
 ignore = ["E501", "UP007", "UP045", "UP008"]
 

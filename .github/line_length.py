@@ -51,7 +51,7 @@ def main() -> int:
     Returns
     ----------
     code: int
-        上限を超えた行があれば 1，無ければ 0
+        上限を超えた行があれば 1, 無ければ 0
     """
     root = pathlib.Path(__file__).resolve().parent.parent
     long_lines = find_long_lines(root)
