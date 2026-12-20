@@ -67,7 +67,9 @@ Auraloom/
 │   └── decisions/  設計上の判断の記録
 ├── data/           音声データ(Git の管理対象外)
 ├── outputs/        モデルの重みなど実験の生成物(Git の管理対象外)
-└── tests/          テスト
+├── tests/          テスト
+├── CLAUDE.md       作業の方針
+└── CODING_STYLE.md コードの書き方
 ```
 
 ## セットアップ
@@ -78,3 +80,5 @@ Auraloom/
 uv sync
 uv run pytest
 ```
+
+学習には [ML-Studio](https://github.com/victor-von-pooh/ML-Studio) を使う. 導入は ML-Studio の README に従う.
