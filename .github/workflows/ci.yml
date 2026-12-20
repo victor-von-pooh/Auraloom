@@ -52,7 +52,8 @@ jobs:
       - uses: actions/checkout@v7
       # Python のバージョンは .python-version, 依存は uv.lock のとおりに入れる.
       # pyproject.toml と uv.lock が食い違っていたら --locked で失敗する
-      - uses: astral-sh/setup-uv@v10
+      # setup-uv は v8 から v10 のような大きな番号だけのタグを出していないので, 細かい番号まで書く
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - run: uv sync --locked
