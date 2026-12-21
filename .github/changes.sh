@@ -12,7 +12,7 @@
 set -euo pipefail
 
 # 決めるジョブ
-JOBS="test"
+JOBS="lint"
 
 # 1 つのファイルで流すジョブを出す. all は全てのジョブ, 何も出さないのは
 # 記録や文書だけ (飛ばしてよい) の意味
@@ -20,14 +20,14 @@ jobs_for() {
   case "$1" in
     # CI と依存を変えたら全てを流す
     .github/* | *.lock | pyproject.toml | .python-version) echo all; return ;;
-    # 実験の記録, 文書, ノートブック (テストも lint も対象にしていない)
-    experiments/* | docs/* | notebooks/* | data/README.md | LICENSE) return ;;
+    # 実験の記録と文書 (lint の対象にしていない)
+    experiments/* | docs/* | data/README.md | LICENSE) return ;;
   esac
   # 上の階の md (README.md など) は文書
   if [[ $1 != */* && $1 == *.md ]]; then
     return
   fi
-  # 決まりに無い場所 (コード, テスト, 設定) は全てを流す
+  # 決まりに無い場所 (コード, ノートブック, 設定) は全てを流す
   echo all
 }
 
