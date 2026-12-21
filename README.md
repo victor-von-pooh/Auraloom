@@ -60,16 +60,15 @@ Auraloom/
 ├── src/sonalith/   Sonalith 本体のコード(Python パッケージ)
 │   └── whisper/    Whisper を部品ごとのクラスに分けて書いたコード
 ├── scripts/        録音や評価などを実行するスクリプト
-├── notebooks/      Google Colaboratory などで使うノートブック
+├── notebooks/      モデルを作る段階で試すノートブック
 ├── configs/        複数の実験で共有する設定
-├── experiments/    実験の記録. 1 実験につき 1 ディレクトリ
+├── experiments/    出来上がったモデルの精度を検証した記録
 ├── docs/
 │   ├── plan.md     開発計画
 │   ├── decisions/  設計上の判断の記録
 │   └── survey/     サーベイの報告と調査メモ
 ├── data/           音声データ(Git の管理対象外)
 ├── outputs/        モデルの重みなど実験の生成物(Git の管理対象外)
-├── tests/          テスト
 ├── CLAUDE.md       作業の方針
 └── CODING_STYLE.md コードの書き方
 ```
@@ -80,7 +79,6 @@ Auraloom/
 
 ```sh
 uv sync
-uv run pytest
 ```
 
 ## Whisper を部品ごとに動かす
@@ -125,6 +123,6 @@ output, weights = attention(torch.randn(1, 5, 384), torch.randn(1, 9, 384))
 
 書き起こしは `decode.transcribe` で行う. スコアが最大のトークンを 1 つずつ選ぶだけの単純な手順で, 30 秒を超える音声は扱わない.
 
-公開されている重みを取得するテストは, 既定では動かさない. `uv run pytest -m network` で動かす.
+部品ごとの出力が元の Whisper と一致することは, [notebooks/whisper_parts_match.ipynb](notebooks/whisper_parts_match.ipynb) で確かめている. 部品を変えたときは, このノートブックを流し直す.
 
 学習には [ML-Studio](https://github.com/victor-von-pooh/ML-Studio) を使う. 導入は ML-Studio の README に従う.

@@ -10,7 +10,7 @@ import pathlib
 import sys
 
 LIMIT = 79
-DIRECTORIES = ["src", "tests", "scripts", ".github"]
+DIRECTORIES = ["src", "scripts", ".github"]
 
 
 def find_long_lines(root: pathlib.Path) -> list[str]:

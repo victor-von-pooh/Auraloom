@@ -13,13 +13,12 @@ Auraloom で作業するときの方針をまとめる.
 
 ## コードの書き方
 
-- [CODING_STYLE.md](CODING_STYLE.md) に従う (日本語の NumPy 形式の docstring, コメントは体言止め, 79 文字以内など). テストとスクリプトにも同じ書き方を適用する
-- 変更したら次の 4 つを通す. CI も同じものを流す
+- [CODING_STYLE.md](CODING_STYLE.md) に従う (日本語の NumPy 形式の docstring, コメントは体言止め, 79 文字以内など). スクリプトとノートブックにも同じ書き方を適用する
+- 変更したら次の 3 つを通す. CI も同じものを流す
 
 ```sh
 uv run ruff check .
 uv run python .github/line_length.py
-uv run pytest -q
 bash .github/no_data.sh
 ```
 
@@ -42,7 +41,8 @@ bash .github/no_data.sh
 - docs/plan.md: 開発計画. 前提, 未決事項, 段階ごとの作業と完了条件
 - docs/decisions/: 設計上の判断の記録. 1 判断につき 1 ファイル
 - docs/survey/: サーベイの報告. 観点ごとの調査メモは docs/survey/notes/ に置く
-- experiments/: 実験の記録. 1 実験につき 1 ディレクトリ. 書き方は [experiments/README.md](experiments/README.md)
+- notebooks/: モデルを作る段階で試す場所. 目的を決めて試し, 比べて, コードの良し悪しを決める
+- experiments/: 出来上がったモデルの精度を検証した記録. 1 実験につき 1 ディレクトリ. 書き方は [experiments/README.md](experiments/README.md)
 - まだ決めていないことは docs/plan.md の「未決事項」に置く. 決めたら docs/decisions/ に記録して「未決事項」から消す
 
 ## 学習
@@ -64,9 +64,11 @@ bash .github/no_data.sh
 ## 進める流れ
 
 1. 方針を変える場合や新しい段階に進む場合は, 先に docs/plan.md を直す
-2. 実験は, 実行する前に `experiments/` の記録に目的と仮説を書く
-3. コードにはテストを書き, 「コードの書き方」の 4 つを通す
-4. 終わったら, 変えた内容と残した課題をユーザーに報告する
+2. コードは, まず `notebooks/` で目的を決めて試す. 比べて良いと決めたものを `src/` や `scripts/` に反映する
+3. テストは書かない. `src/` を変えるときは, `notebooks/` で確かめてから反映する
+4. 出来上がったモデルの精度を検証するときは, 実行する前に `experiments/` の記録に目的と仮説を書く
+5. コードを変えたら「コードの書き方」の 3 つを通す
+6. 終わったら, 変えた内容と残した課題をユーザーに報告する
 
 ## git
 

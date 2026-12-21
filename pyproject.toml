@@ -12,7 +12,10 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8"]
+dev = [
+ "ipykernel>=7.4.0",
+ "ruff>=0.8",
+]
 
 # Linux (CI) では CUDA の無い軽い PyTorch を入れる. Mac は PyPI のものを使う
 [tool.uv.sources]
@@ -33,7 +36,7 @@ packages = ["src/sonalith"]
 
 [tool.ruff]
 line-length = 79
-src = ["src", "tests"]
+src = ["src"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
@@ -42,9 +45,3 @@ select = ["E", "F", "I", "UP", "B"]
 # UP007, UP045: Optional と Union を X | Y に書き換える
 # UP008: super(クラス名, self) を引数の無い super() に書き換える
 ignore = ["E501", "UP007", "UP045", "UP008"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-# 公開されている重みを取得するテストは, pytest -m network で動かす
-addopts = "-m 'not network'"
-markers = ["network: 公開されている重みを取得するテスト"]

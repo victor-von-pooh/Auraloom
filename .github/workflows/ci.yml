@@ -13,14 +13,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # 変えたファイルを見て, 下の test を流すかを決める (決まりは .github/changes.sh).
-  # 実験の記録や文書だけを変えた PR では test を飛ばす. 飛ばしたジョブは skipped として結果に残る.
+  # 変えたファイルを見て, 下の lint を流すかを決める (決まりは .github/changes.sh).
+  # 実験の記録や文書だけを変えた PR では lint を飛ばす. 飛ばしたジョブは skipped として結果に残る.
   # PR は base と PR の head をマージしたコミットで動くので, 1 つ前のコミット (base) との差を見る.
   # main への push では全てを流す
   changes:
     runs-on: ubuntu-latest
     outputs:
-      test: ${{ steps.changes.outputs.test }}
+      lint: ${{ steps.changes.outputs.lint }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,9 +44,9 @@ jobs:
       - uses: actions/checkout@v7
       - run: bash .github/no_data.sh
 
-  test:
+  lint:
     needs: changes
-    if: needs.changes.outputs.test == 'true'
+    if: needs.changes.outputs.lint == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -60,4 +60,3 @@ jobs:
       - run: uv run ruff check .
       # 1 行 79 文字以内 (日本語も 1 文字と数える)
       - run: uv run python .github/line_length.py
-      - run: uv run pytest -q
