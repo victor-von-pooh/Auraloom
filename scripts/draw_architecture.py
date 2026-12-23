@@ -286,8 +286,11 @@ def draw_measures(axis: Axes) -> None:
                    edgecolor="none", zorder=4)
         )
 
-    # 潜在表現へ
-    draw_arrow(axis, (x, 8.4), (x, 12.5))
+    # 発話の中で値をそろえてから, 潜在表現へ
+    draw_arrow(axis, (x, 8.4), (x, 9.3))
+    draw_box(axis, x, 9.3, WIDTH + 0.3, HEIGHT, "発話の中でそろえる", YELLOW,
+             size=12)
+    draw_arrow(axis, (x, 9.3 + HEIGHT), (x, 12.5))
 
 
 def draw_candidate(
@@ -340,13 +343,17 @@ def draw_latent(axis: Axes) -> None:
     # 潜在表現. 観点ごとに分けて持つ
     draw_box(axis, X_CENTER, 12.2, 16.3, 2.15, "", PURPLE, zorder=1)
     axis.text(
-        X_CENTER, 14.0,
+        X_CENTER, 14.02,
         "潜在表現   観点ごとに分けて持つ. 20 ミリ秒ごとにそろえる",
         ha="center", va="center", fontsize=12.5
     )
-    draw_box(axis, X_CONTENT, 12.5, 3.6, 0.95, "内容", "white")
-    draw_box(axis, X_STYLE, 12.5, 3.6, 0.95, "話し方", "white")
-    draw_box(axis, X_MEASURE, 12.5, 3.6, 0.95, "高さ・発音・声質", "white")
+    draw_box(axis, X_CONTENT, 12.5, 4.2, 1.1,
+             "意味として持つ\n内容, 質問, 強調, 間", "white", size=11.5)
+    draw_box(axis, X_STYLE, 12.5, 4.2, 1.1,
+             "値として持つ (声と混ざる)\n声, 高さ, 内容の一部", "white",
+             size=11.5)
+    draw_box(axis, X_MEASURE, 12.5, 4.2, 1.1,
+             "値として持つ\n高さ, 発音, 声質", "white", size=11.5)
 
     # 統合. 方法は決まっていない
     draw_arrow(axis, (X_CENTER, 14.35), (X_CENTER, 15.1))
@@ -421,11 +428,11 @@ def main() -> None:
     draw_measures(axis)
 
     # どの層を取り出すか
-    axis.text(X_CONTENT + 0.2, 11.55, "最後の層", ha="left", va="center",
+    axis.text(X_CONTENT + 0.2, 11.55, "後ろの層", ha="left", va="center",
               fontsize=11)
     axis.text(X_STYLE + 0.2, 11.85, "どの層 ?", ha="left", va="center",
               fontsize=11, color="#555555")
-    draw_candidate(axis, X_CONTENT, X_STYLE, 8.1, "中ほどの層 ?")
+    draw_candidate(axis, X_CONTENT, X_STYLE, 8.1, "中ほどの層 (値) ?")
     draw_candidate(axis, X_STYLE, X_MEASURE, 6.3, "入力に近い層 ?")
 
     # 潜在表現, 統合, 出口
