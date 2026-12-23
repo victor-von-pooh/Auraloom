@@ -38,6 +38,7 @@ bash .github/no_data.sh
 ## 文書
 
 - README.md: 何を目指すプロジェクトか, リポジトリの構成, セットアップ
+- docs/architecture.md: Sonalith のアーキテクチャの現在の案と図. 案が変わったら, `scripts/draw_architecture.py` と合わせて更新する
 - docs/decisions/: 設計上の判断の記録. 1 判断につき 1 ファイル
 - docs/survey/: サーベイの報告. 観点ごとの調査メモは docs/survey/notes/ に置く
 - src/sonalith/: 他から import して使う部品 (モデル, 前処理, 指標の計算など)
