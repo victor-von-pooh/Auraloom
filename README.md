@@ -58,12 +58,14 @@ Encoder, 潜在表現, Decoder などの構成や学習方法については, �
 ```
 Auraloom/
 ├── src/sonalith/   Sonalith 本体のコード(Python パッケージ)
-│   └── whisper/    Whisper を部品ごとのクラスに分けて書いたコード
+│   ├── whisper/    Whisper を部品ごとのクラスに分けて書いたコード
+│   └── hubert/     HuBERT を部品ごとのクラスに分けて書いたコード
 ├── scripts/        録音や評価など, まとまった機能を通して実行するスクリプト
 ├── notebooks/      モデルを作る段階で試すノートブック
 ├── configs/        複数の実験で共有する設定
 ├── experiments/    出来上がったモデルの精度を検証した記録
 ├── docs/
+│   ├── architecture.md  Sonalith のアーキテクチャの現在の案と図
 │   ├── decisions/  設計上の判断の記録
 │   └── survey/     サーベイの報告と調査メモ
 ├── data/           音声データ(Git の管理対象外)
